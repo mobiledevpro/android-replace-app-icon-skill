@@ -134,6 +134,21 @@ same name but another extension (e.g. an old `ic_launcher.png` next to the new `
 which would otherwise cause a duplicate resource error, and the template drawable
 `NAME_background.xml` once nothing references it.
 
+## Author
+
+<a href="https://github.com/dmitriy-chernysh" target="_blank">
+  <img src="https://s.gravatar.com/avatar/72c649d298a8f0f088fd0850e19b9147?s=400" width="70" align="left">
+</a>
+
+### Dmitri Chernysh
+
+**Android Developer**
+
+<a href="https://mobile-dev.pro/?utm_source=app_icon_skill&utm_medium=social&utm_campaign=portfolio"><img src="https://img.shields.io/badge/mobile--dev.pro-029791?style=for-the-badge" />
+[![Linkedin](https://img.shields.io/badge/-linkedin-0A66C2?logo=linkedin&logoColor=white&style=for-the-badge)](https://www.linkedin.com/in/dmitriychernysh/)
+[![Insagram](https://img.shields.io/badge/-instagram-e56969?logo=instagram&logoColor=white&style=for-the-badge)](https://instagram.com/mobiledevpro)
+[![Email](https://img.shields.io/badge/-Email-17273D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dmitriy.chernysh@mobile-dev.pro)
+
 ## License
 
 [MIT](LICENSE)
