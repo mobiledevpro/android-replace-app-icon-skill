@@ -21,16 +21,65 @@ writes the assets and checks that the resources still compile.
 
 ## Install
 
-The repository root is the skill folder (`SKILL.md` + `scripts/`).
+The repository root is the skill folder (`SKILL.md` + `scripts/`), so it can be cloned
+straight into any skills directory.
 
-**Claude Code, all projects:**
+### Globally (all projects on your machine)
 
 ```bash
 git clone https://github.com/mobiledevpro/android-replace-app-icon-skill.git ~/.claude/skills/replace-app-icon
 ```
 
-**One project only:** clone or copy it into the project's `.claude/skills/replace-app-icon`
-(or `.agents/skills/replace-app-icon` for agents that read that folder).
+Update it with `git -C ~/.claude/skills/replace-app-icon pull`.
+
+### In one project, as a git submodule
+
+A submodule checks the skill into the project's repository, so everyone who clones the
+project gets it, pinned to a known version. Run from the project root:
+
+```bash
+git submodule add https://github.com/mobiledevpro/android-replace-app-icon-skill.git .claude/skills/replace-app-icon
+git commit -m "Add replace-app-icon skill as a submodule"
+```
+
+Use `.agents/skills/replace-app-icon` as the path instead if the project keeps its skills
+there (for example, with `.claude/skills` symlinked to `.agents/skills`).
+
+**Cloning a project that has the submodule.** A plain `git clone` leaves the skill
+folder empty, so clone with:
+
+```bash
+git clone --recurse-submodules <project-url>
+```
+
+or fetch the submodule after a plain clone:
+
+```bash
+git submodule update --init
+```
+
+**Updating the skill.** The submodule stays on the pinned commit until you move it:
+
+```bash
+git submodule update --remote .claude/skills/replace-app-icon
+git commit -am "Update replace-app-icon skill"
+```
+
+**Removing the skill:**
+
+```bash
+git rm .claude/skills/replace-app-icon
+rm -rf .git/modules/.claude/skills/replace-app-icon
+git commit -m "Remove replace-app-icon skill"
+```
+
+CI doesn't need the skill to build the app. `actions/checkout` skips submodules unless
+you pass `submodules: true`, so no workflow changes are needed.
+
+### In one project, as a plain copy
+
+Copy the files into the project's `.claude/skills/replace-app-icon` (or
+`.agents/skills/replace-app-icon`) and commit them. You won't get upstream updates.
 
 ## Usage
 
